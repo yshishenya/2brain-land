@@ -132,7 +132,7 @@
         "Снижение текучести и рост вовлечённости"
       ],
       linkLabel: "Посмотреть Астру",
-      url: "https://ykai.tilda.ws/astra"
+      url: "https://astr.2brain.pro/"
     },
     tutor: {
       title: "Tutor",
