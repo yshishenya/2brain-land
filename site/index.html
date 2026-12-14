@@ -25,7 +25,7 @@
     <meta name="twitter:image" content="https://2brain.pro/assets/images/og-cover.png" />
     <meta name="twitter:image:alt" content="2BRAIN — встраиваем ИИ в работу бизнеса" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=91" />
+    <link rel="stylesheet" href="styles.css?v=93" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -89,6 +89,17 @@
             "serviceType": "Разработка и внедрение ИИ-решений"
           },
           {
+            "@type": "Service",
+            "@id": "https://2brain.pro/ai-billing/#service",
+            "name": "Оплата ИИ-сервисов для юридических лиц",
+            "url": "https://2brain.pro/ai-billing/",
+            "description": "Оплата счетов зарубежных ИИ-сервисов по договору и счёту в рублях: аванс за месяц, сверка с фактическими счетами, закрывающие документы.",
+            "provider": {"@id": "https://2brain.pro/#organization"},
+            "areaServed": {"@type": "Country", "name": "Россия"},
+            "availableLanguage": "ru-RU",
+            "serviceType": "Оплата ИИ-сервисов для компаний"
+          },
+          {
             "@type": "ItemList",
             "@id": "https://2brain.pro/#products",
             "name": "Собственные продукты 2BRAIN",
@@ -121,7 +132,7 @@
       <div class="frame header-inner">
         <a class="brand" href="#top" aria-label="2BRAIN — на главную"><span>2BR</span><span class="brand-ai">AI</span><span>N</span></a>
         <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-          <a href="#services">Форматы работы</a><a href="#transformation">Трансформация</a><a href="#evidence">Кейсы</a><a href="#products">Продукты</a><a href="#about">Команда</a>
+          <a href="#services">Форматы работы</a><a href="#transformation">Трансформация</a><a href="#evidence">Кейсы</a><a href="#products">Продукты</a><a href="#about">Команда</a><a href="/ai-billing/">Оплата ИИ-сервисов</a>
         </nav>
         <button class="diagnostic-link" type="button" data-open-diagnostic>Пройти диагностику <span>↗</span></button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><b class="sr-only">Открыть меню</b></button>
@@ -151,6 +162,7 @@
         <div class="route-list">
           <a class="route-card" href="#transformation" data-reveal><div class="route-kicker"><span class="route-marker">A</span><div><small>МАРШРУТ</small><span class="route-condition">Системные изменения в компании</span></div></div><div class="route-main"><h3>Комплексная<br />ИИ-трансформация</h3><p>Пройдём с вашей компанией путь от первых гипотез до масштабируемых ИИ-решений и культуры инноваций.</p></div><span class="route-action">Посмотреть комплексный маршрут <b>↓</b></span></a>
           <a class="route-card" href="#point-services" data-reveal><div class="route-kicker"><span class="route-marker">B</span><div><small>МАРШРУТ</small><span class="route-condition">Конкретный процесс или бизнес-задача</span></div></div><div class="route-main"><h3>ИИ для конкретных<br />задач</h3><p>Исследуем процесс, создаём продукт, проектируем инфраструктуру или развиваем рабочие практики команды.</p></div><span class="route-action">Посмотреть решения <b>↓</b></span></a>
+          <a class="route-card route-card-wide" href="/ai-billing/" data-reveal><div class="route-kicker"><span class="route-marker">₽</span><div><small>ОТДЕЛЬНАЯ УСЛУГА</small><span class="route-condition">Оплата ИИ-сервисов для компании</span></div></div><div class="route-main"><h3>Один счёт в рублях за <span>ИИ-сервисы</span></h3><p>Оплачиваем счета зарубежных ИИ-сервисов по договору. Вы вносите аванс в рублях, бухгалтерия получает закрывающие документы.</p></div><span class="route-action">Условия и расчёт стоимости <b>→</b></span></a>
         </div>
       </div></section>
 
@@ -182,6 +194,7 @@
           <article class="service-line" data-reveal><div class="service-code">S—02</div><div class="service-title"><h3>Запустить ИИ-продукт под конкретный процесс</h3><p>Требования, пользовательские сценарии, прототип, MVP, интеграция и внедрение.</p></div><div class="service-result"><span>На выходе</span><p>Работающий инструмент и комплект материалов для развития.</p></div></article>
           <article class="service-line" data-reveal><div class="service-code">S—03</div><div class="service-title"><h3>Развернуть корпоративный контур работы с ИИ</h3><p>Проектируем архитектуру, выбираем стек и модели, настраиваем инфраструктуру, доступы, данные и безопасность — и вводим контур в эксплуатацию.</p></div><div class="service-result"><span>На выходе</span><p>Рабочая управляемая среда: команды получают безопасный доступ к ИИ-моделям, компания контролирует данные, доступы и расходы.</p></div></article>
           <article class="service-line" data-reveal><div class="service-code">S—04</div><div class="service-title"><h3>Ускорить освоение и повысить приживаемость ИИ-инструментов</h3><p>Выстраиваем программу управления изменениями и работаем с навыками, установками и привычками сотрудников: обучение на реальных задачах, менторство, события, коммуникации, база знаний и сообщество ИИ-амбассадоров.</p></div><div class="service-result"><span>На выходе</span><p>Компания быстрее получает эффект от внедрённых инструментов: сотрудники переходят от первых проб к полноценному использованию, а новые практики закрепляются в работе и распространяются между командами.</p></div></article>
+          <article class="service-line" data-reveal><div class="service-code">S—05</div><div class="service-title"><h3>Оплачивать ИИ-сервисы по одному счёту в рублях</h3><p>Оплачиваем счета зарубежных ИИ-сервисов по договору. Вы вносите аванс в рублях, в конце месяца сверяем его с фактическими счетами.</p><a class="service-more" href="/ai-billing/">Условия и расчёт стоимости <span>→</span></a></div><div class="service-result"><span>На выходе</span><p>Счёт в рублях и закрывающие документы для бухгалтерии.</p></div></article>
         </div>
       </div></section>
 
@@ -233,7 +246,7 @@
       <section class="diagnostic-cta" id="diagnostic"><div class="frame cta-grid" data-reveal><p class="index-label">СЛЕДУЮЩИЙ ШАГ</p><h2>Начнём с вашей<br />реальной задачи</h2><div><p>Экспресс-диагностика поможет определить перспективные сценарии, ограничения и практичный формат первого запуска.</p><button class="button button-invert" type="button" data-open-diagnostic>Пройти экспресс-диагностику <span>↗</span></button></div></div></section>
     </main>
 
-    <footer class="site-footer"><div class="frame footer-inner"><a class="brand footer-brand" href="#top" aria-label="2BRAIN — наверх"><span>2BR</span><span class="brand-ai">AI</span><span>N</span></a><p>ИИ-трансформация и продуктовая разработка</p><nav aria-label="Навигация в подвале"><a href="#services">Форматы работы</a><a href="#evidence">Кейсы</a><a href="#products">Продукты</a></nav><span>© <span data-year>2026</span></span></div></footer>
+    <footer class="site-footer"><div class="frame footer-inner"><a class="brand footer-brand" href="#top" aria-label="2BRAIN — наверх"><span>2BR</span><span class="brand-ai">AI</span><span>N</span></a><p>ИИ-трансформация и продуктовая разработка</p><nav aria-label="Навигация в подвале"><a href="#services">Форматы работы</a><a href="#evidence">Кейсы</a><a href="#products">Продукты</a><a href="/ai-billing/">Оплата ИИ-сервисов</a></nav><span>© <span data-year>2026</span></span></div></footer>
 
     <dialog class="diagnostic-dialog" data-diagnostic-dialog aria-labelledby="diagnostic-presale-title">
       <div class="dialog-layout">
