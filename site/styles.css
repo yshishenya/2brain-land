@@ -446,3 +446,8 @@ h1,h2,h3,p{margin-top:0}
   .ab-faq summary{gap:14px;min-height:0}
   .ab-faq details p{padding-right:0}
 }
+/* Landing pages for services: intro and closing blocks reuse the plain page layout */
+.legal-page.page-intro{min-height:0;padding-bottom:clamp(36px,5vw,72px)}
+.legal-page.page-cta{min-height:0;padding-top:clamp(56px,7vw,96px)}
+.page-intro .legal-inner,.page-cta .legal-inner{max-width:980px}
+.page-lead{max-width:70ch;font-size:clamp(17px,1.7vw,21px);line-height:1.5}
