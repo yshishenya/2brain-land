@@ -284,15 +284,16 @@ FAQ_ITEM = re.compile(
 )
 
 
-def check_faq(relative: str, canonical: str, html: str, errors: list[str]) -> None:
+def check_faq(relative: str, canonical: str, html: str, errors: list[str], region: str | None = None) -> None:
     """Search engines read the answers from JSON-LD, visitors read them on the page.
 
     The two copies must be the same text, and every question needs its own
     address (an id), because llms.txt and shared links point at single answers.
     """
 
-    shown = [(f"{canonical}#{ident}", visible_text(question), visible_text(answer)) for ident, question, answer in FAQ_ITEM.findall(html)]
-    if not shown or len(shown) != html.count("<details"):
+    block = html if region is None else region  # the homepage has other <details>, so it passes just its FAQ section
+    shown = [(f"{canonical}#{ident}", visible_text(question), visible_text(answer)) for ident, question, answer in FAQ_ITEM.findall(block)]
+    if not shown or len(shown) != block.count("<details"):
         errors.append(f"{relative}: every question must be <details id=...> with an <h3> question and a one-paragraph answer")
         return
     try:
@@ -314,6 +315,22 @@ def check_faq(relative: str, canonical: str, html: str, errors: list[str]) -> No
 # Pages outside the sitemap: privacy policy and the 404 page. They only have to
 # be safe under the CSP, have one H1 and not link to missing local files.
 UTILITY_PAGES = ("privacy/index.html", "404.html")
+
+
+def check_modified_dates(site: Path, parsed: dict[str, tuple[SiteParser, str]], errors: list[str]) -> None:
+    """dateModified in a page's JSON-LD and lastmod in the sitemap tell crawlers the same date."""
+
+    try:
+        lastmod = {
+            url.findtext("{*}loc"): url.findtext("{*}lastmod")
+            for url in ET.parse(site / "sitemap.xml").getroot().findall("{*}url")
+        }
+    except (ET.ParseError, OSError):
+        return  # reported by the sitemap check
+    for relative, (_, html) in parsed.items():
+        modified = {item.get("dateModified") for item in json_ld_graph(html) if item.get("@type") == "WebPage"}
+        if modified != {lastmod.get(PAGES[relative])}:
+            errors.append(f"{relative}: dateModified {sorted(map(str, modified))} must equal the sitemap lastmod {lastmod.get(PAGES[relative])!r}")
 
 
 def check_utility_pages(site: Path, errors: list[str]) -> None:
@@ -469,6 +486,14 @@ def main() -> int:
     if "ai-billing/index.html" in parsed:
         check_pricing("ai-billing/index.html", parsed["ai-billing/index.html"][1], errors)
         check_faq("ai-billing/index.html", PAGES["ai-billing/index.html"], parsed["ai-billing/index.html"][1], errors)
+    if "index.html" in parsed:
+        home_html = parsed["index.html"][1]
+        faq_section = re.search(r'<section[^>]*id="faq".*?</section>', home_html, re.S)
+        if faq_section is None:
+            errors.append("the homepage FAQ section (id=\"faq\") is missing")
+        else:
+            check_faq("index.html", SITE_URL, home_html, errors, faq_section.group(0))
+    check_modified_dates(site, parsed, errors)
     check_navigation(parsed, errors)
     check_utility_pages(site, errors)
 

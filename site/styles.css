@@ -429,3 +429,20 @@ h1,h2,h3,p{margin-top:0}
 .error-secondary:hover{border-color:var(--blue-light)}
 .footer-legal{margin-top:18px;font-size:12px;color:#b4a4c0}
 .footer-legal a{display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+/* FAQ: used on the homepage and on /ai-billing/ */
+.ab-faq{border-top:1px solid var(--ink)}
+.ab-faq details{border-bottom:1px solid var(--line)}
+.ab-faq summary{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:24px;align-items:center;min-height:88px;padding:20px 0;list-style:none;cursor:pointer}
+.ab-faq summary::-webkit-details-marker{display:none}
+.ab-faq summary h3{margin:0;font-size:clamp(21px,2vw,29px);font-weight:520;line-height:1.14;letter-spacing:-.035em}
+.ab-faq summary i{position:relative;width:30px;height:30px;border:1px solid var(--ink)}
+.ab-faq summary i:before,.ab-faq summary i:after{content:"";position:absolute;top:50%;left:50%;width:10px;height:1px;background:var(--ink);transform:translate(-50%,-50%)}
+.ab-faq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.ab-faq details[open] summary i:after{display:none}
+.ab-faq details p{max-width:760px;margin:0;padding:0 56px 32px 0;color:var(--muted);font-size:15px;line-height:1.6}
+.ab-faq details{scroll-margin-top:96px}
+.ab-faq summary:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+@media(max-width:620px){
+  .ab-faq summary{gap:14px;min-height:0}
+  .ab-faq details p{padding-right:0}
+}
