@@ -40,3 +40,11 @@ Files linked as `?v=N` (CSS, JS, images) are cached by browsers for one year. Wh
 
 When you change the content of a page, set the same date in three places: `dateModified` in the page's JSON-LD (`WebPage`), `<lastmod>` in `site/sitemap.xml`, and bump the `?v=` of the files you changed. `scripts/validate_site.py` fails if `dateModified` and `lastmod` differ.
 
+## New public page
+
+A new page needs five things, and `scripts/validate_site.py` checks them: an entry in `PAGES` and `OG_IMAGES` in the validator, the same URL in `site/sitemap.xml` and `site/llms.txt`, a link in the main menu on every page, an FAQ block `<section id="faq">` that matches its `FAQPage` JSON-LD, and `dateModified` equal to the sitemap `lastmod`.
+
+## IndexNow
+
+`site/<key>.txt` holds the IndexNow key for Bing and Yandex. The file must stay at the site root, because search engines read it to confirm the key belongs to the site.
+

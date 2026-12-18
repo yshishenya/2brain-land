@@ -19,6 +19,8 @@ SITE_URL = "https://2brain.pro/"
 # exactly these URLs, in this order, and llms.txt must mention each of them.
 PAGES = {
     "index.html": SITE_URL,
+    "ai-transformation/index.html": "https://2brain.pro/ai-transformation/",
+    "ai-solutions/index.html": "https://2brain.pro/ai-solutions/",
     "ai-billing/index.html": "https://2brain.pro/ai-billing/",
 }
 
@@ -26,6 +28,8 @@ PAGES = {
 # has its own, so a shared service link does not show the homepage cover.
 OG_IMAGES = {
     "index.html": "https://2brain.pro/assets/images/og-cover.png",
+    "ai-transformation/index.html": "https://2brain.pro/assets/images/og-ai-transformation.png",
+    "ai-solutions/index.html": "https://2brain.pro/assets/images/og-ai-solutions.png",
     "ai-billing/index.html": "https://2brain.pro/assets/images/og-ai-billing.png",
 }
 OG_IMAGE_SIZE = (1200, 630)
@@ -486,13 +490,16 @@ def main() -> int:
     if "ai-billing/index.html" in parsed:
         check_pricing("ai-billing/index.html", parsed["ai-billing/index.html"][1], errors)
         check_faq("ai-billing/index.html", PAGES["ai-billing/index.html"], parsed["ai-billing/index.html"][1], errors)
-    if "index.html" in parsed:
-        home_html = parsed["index.html"][1]
-        faq_section = re.search(r'<section[^>]*id="faq".*?</section>', home_html, re.S)
+    # Every page except /ai-billing/ (checked above on the whole page) has its FAQ in <section id="faq">,
+    # next to other <details> blocks, so only that section is compared with the FAQPage JSON-LD.
+    for relative, (_, page_html) in parsed.items():
+        if relative == "ai-billing/index.html":
+            continue
+        faq_section = re.search(r'<section[^>]*id="faq".*?</section>', page_html, re.S)
         if faq_section is None:
-            errors.append("the homepage FAQ section (id=\"faq\") is missing")
+            errors.append(f"{relative}: the FAQ section (id=\"faq\") is missing")
         else:
-            check_faq("index.html", SITE_URL, home_html, errors, faq_section.group(0))
+            check_faq(relative, PAGES[relative], page_html, errors, faq_section.group(0))
     check_modified_dates(site, parsed, errors)
     check_navigation(parsed, errors)
     check_utility_pages(site, errors)
