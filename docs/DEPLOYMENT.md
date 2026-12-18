@@ -35,3 +35,8 @@ The host Nginx and Certbot configuration are outside the release bundle and are 
 ## Caching and versioned files
 
 Files linked as `?v=N` (CSS, JS, images) are cached by browsers for one year. When you change such a file, bump `N` in every HTML page that links to it, otherwise visitors keep the old copy. Fonts are cached for a year without a version. The HTML pages are never cached.
+
+## Dates that search engines read
+
+When you change the content of a page, set the same date in three places: `dateModified` in the page's JSON-LD (`WebPage`), `<lastmod>` in `site/sitemap.xml`, and bump the `?v=` of the files you changed. `scripts/validate_site.py` fails if `dateModified` and `lastmod` differ.
+

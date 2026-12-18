@@ -110,19 +110,7 @@
 .ab-rows dt{font-size:clamp(24px,2.3vw,34px);font-weight:540;line-height:1.08;letter-spacing:-.04em}
 .ab-rows dd{max-width:640px;margin:0;color:var(--muted);font-size:15px;line-height:1.55}
 
-/* 06. Вопросы */
-.ab-faq{border-top:1px solid var(--ink)}
-.ab-faq details{border-bottom:1px solid var(--line)}
-.ab-faq summary{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:24px;align-items:center;min-height:88px;padding:20px 0;list-style:none;cursor:pointer}
-.ab-faq summary::-webkit-details-marker{display:none}
-.ab-faq summary h3{margin:0;font-size:clamp(21px,2vw,29px);font-weight:520;line-height:1.14;letter-spacing:-.035em}
-.ab-faq summary i{position:relative;width:30px;height:30px;border:1px solid var(--ink)}
-.ab-faq summary i:before,.ab-faq summary i:after{content:"";position:absolute;top:50%;left:50%;width:10px;height:1px;background:var(--ink);transform:translate(-50%,-50%)}
-.ab-faq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
-.ab-faq details[open] summary i:after{display:none}
-.ab-faq details p{max-width:760px;margin:0;padding:0 56px 32px 0;color:var(--muted);font-size:15px;line-height:1.6}
 
-.ab-faq details{scroll-margin-top:96px}
 
 /* Исполнитель */
 .ab-provider{padding-block:clamp(56px,6vw,88px);border-top:1px solid var(--line)}
@@ -170,8 +158,6 @@
   .ab-breakdown :is(th,td):last-child{padding-left:12px}
   .ab-breakdown tfoot td{font-size:21px}
   .ab-rows div{grid-template-columns:1fr;gap:10px;padding:22px 0}
-  .ab-faq summary{gap:14px;min-height:0}
-  .ab-faq details p{padding-right:0}
   .ab-legal{line-height:1.5}
   .ab-toc-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ab-toc-list a{gap:16px;min-height:84px;padding:14px 14px 16px}
