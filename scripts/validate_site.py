@@ -311,6 +311,32 @@ def check_faq(relative: str, canonical: str, html: str, errors: list[str]) -> No
             errors.append(f"{relative}: FAQPage JSON-LD differs from the visible answer to {question!r}")
 
 
+# Pages outside the sitemap: privacy policy and the 404 page. They only have to
+# be safe under the CSP, have one H1 and not link to missing local files.
+UTILITY_PAGES = ("privacy/index.html", "404.html")
+
+
+def check_utility_pages(site: Path, errors: list[str]) -> None:
+    for relative in UTILITY_PAGES:
+        page = site / relative
+        if not page.is_file():
+            errors.append(f"site/{relative} is missing")
+            continue
+        parser = SiteParser()
+        parser.feed(page.read_text(encoding="utf-8"))
+        if parser.lang != "ru":
+            errors.append(f"{relative}: expected <html lang=\"ru\">, got {parser.lang!r}")
+        if parser.h1_count != 1:
+            errors.append(f"{relative}: expected exactly one H1, got {parser.h1_count}")
+        if parser.inline_style_tags or parser.style_blocks:
+            errors.append(f"{relative}: inline styles are blocked by the CSP")
+        if any(script != INLINE_BOOTSTRAP for script in parser.inline_scripts):
+            errors.append(f"{relative}: inline script is not allowed by the CSP hash")
+        for reference in parser.local_assets:
+            if resolve_local(site, page, reference) is None:
+                errors.append(f"{relative}: local asset is missing: {reference}")
+
+
 def check_navigation(parsed: dict[str, tuple[SiteParser, str]], errors: list[str]) -> None:
     """One menu on every page, and no link that points at a missing section."""
 
@@ -444,6 +470,7 @@ def main() -> int:
         check_pricing("ai-billing/index.html", parsed["ai-billing/index.html"][1], errors)
         check_faq("ai-billing/index.html", PAGES["ai-billing/index.html"], parsed["ai-billing/index.html"][1], errors)
     check_navigation(parsed, errors)
+    check_utility_pages(site, errors)
 
     # Every page other than the homepage must be reachable from the homepage.
     if "index.html" in parsed:
