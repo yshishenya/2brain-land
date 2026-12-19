@@ -25,7 +25,7 @@
 .ab-sheet-action:hover{background:var(--acid-on-purple)}
 
 /* Оглавление под первым экраном */
-.ab-toc-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.ab-toc-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line)}
 .ab-toc-list a{display:grid;align-content:space-between;gap:22px;min-height:108px;padding:18px 18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s ease}
 .ab-toc-list a:hover{background:var(--surface)}
 .ab-toc-list span{display:flex;justify-content:space-between;color:var(--blue-light);font:10px/1.25 var(--mono);letter-spacing:.08em}
@@ -39,11 +39,19 @@
 .ab-cards h3{margin-bottom:14px;font-size:clamp(24px,2.1vw,30px);font-weight:520;line-height:1.08;letter-spacing:-.04em}
 .ab-cards p{max-width:400px;margin:0;color:var(--muted);font-size:14px;line-height:1.55}
 
-/* 02. Порядок работы */
+/* 02. Сервисы */
+.ab-services h3{margin:0 0 18px;color:var(--blue-light);font:10px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ab-services .ab-rows+h3{margin-top:clamp(48px,5vw,72px)}
+.ab-services .ab-rows dt{font-size:clamp(20px,1.7vw,26px)}
+.ab-services .ab-rows b{display:block;margin-bottom:8px;color:var(--ink);font-size:clamp(17px,1.5vw,21px);font-weight:520;line-height:1.35}
+.ab-services .ab-rows+.ab-note{margin-top:32px}
+.ab-services .ab-note a{color:var(--ink);border-bottom:1px solid var(--acid)}
+
+/* 03. Порядок работы */
 .ab-steps{background:var(--paper-2)}
 .ab-steps .service-code{white-space:nowrap}
 
-/* 03. Ограничения */
+/* 04. Ограничения */
 .ab-limits{background:var(--dark)}
 .ab-limits .index-label{color:var(--acid)}
 .ab-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
@@ -57,7 +65,7 @@
 .ab-split-accent li{color:var(--ink-dark);border-bottom-color:rgba(0,0,0,.24)}
 .ab-split-accent a{border-bottom:1px solid currentColor;font-weight:700}
 
-/* 04. Стоимость */
+/* 05. Стоимость */
 .ab-price-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start}
 .ab-breakdown{width:100%;border-collapse:collapse}
 .ab-breakdown caption{padding:0 0 22px;color:var(--blue-light);font:10px/1.5 var(--mono);letter-spacing:.08em;text-align:left;text-transform:uppercase}
@@ -103,7 +111,7 @@
 .ab-plan-price a{border-bottom:1px solid var(--acid);white-space:nowrap}
 .ab-plan-price a span{margin-left:8px}
 
-/* 05. Документы */
+/* 06. Документы */
 .ab-docs{background:var(--paper-2)}
 .ab-rows{margin:0;border-top:1px solid var(--ink)}
 .ab-rows div{display:grid;grid-template-columns:minmax(200px,.42fr) minmax(0,1fr);gap:32px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
@@ -134,7 +142,8 @@
   .ab-cards,.ab-plans{grid-template-columns:1fr}
   .ab-cards article>span,.ab-plans article>span{margin-bottom:26px}
   .ab-split,.ab-price-grid{grid-template-columns:1fr}
-  .ab-toc-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ab-toc-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ab-toc-list a:last-child{grid-column:span 2}
   .ab-provider-grid{grid-template-columns:1fr 3fr}
   .ab-price-grid{gap:48px}
 }
